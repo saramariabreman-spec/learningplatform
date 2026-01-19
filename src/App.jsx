@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { GraduationCap, BookOpen, Library } from 'lucide-react';
+import { GraduationCap, BookOpen, Library, Scale } from 'lucide-react';
 import ProgressTracker from './components/ProgressTracker';
 import ModuleView from './components/ModuleView';
 import DocumentLibrary from './components/DocumentLibrary';
+import NotaryChatbot from './components/NotaryChatbot';
 import { coursesData } from './data/coursesData';
 
 function App() {
@@ -79,6 +80,17 @@ function App() {
                 <Library className="w-5 h-5" />
                 <span className="hidden md:inline">Dokumentbibliotek</span>
               </button>
+              <button
+                onClick={() => setCurrentView('chatbot')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
+                  currentView === 'chatbot'
+                    ? 'bg-primary-500 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                <Scale className="w-5 h-5" />
+                <span className="hidden md:inline">Notariechatbot</span>
+              </button>
             </nav>
           </div>
         </div>
@@ -86,30 +98,34 @@ function App() {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
-        <div className="grid lg:grid-cols-3 gap-6">
-          {/* Left Sidebar - Progress Tracker */}
-          <div className="lg:col-span-1">
-            <ProgressTracker
-              modules={coursesData}
-              moduleProgress={moduleProgress}
-              onModuleClick={handleModuleClick}
-              currentModuleId={currentModuleId}
-            />
-          </div>
-
-          {/* Main Content Area */}
-          <div className="lg:col-span-2">
-            {currentView === 'modules' ? (
-              <ModuleView
-                module={currentModule}
-                status={moduleProgress[currentModuleId] || 'not_started'}
-                onStatusChange={handleStatusChange}
+        {currentView === 'chatbot' ? (
+          <NotaryChatbot />
+        ) : (
+          <div className="grid lg:grid-cols-3 gap-6">
+            {/* Left Sidebar - Progress Tracker */}
+            <div className="lg:col-span-1">
+              <ProgressTracker
+                modules={coursesData}
+                moduleProgress={moduleProgress}
+                onModuleClick={handleModuleClick}
+                currentModuleId={currentModuleId}
               />
-            ) : (
-              <DocumentLibrary modules={coursesData} />
-            )}
+            </div>
+
+            {/* Main Content Area */}
+            <div className="lg:col-span-2">
+              {currentView === 'modules' ? (
+                <ModuleView
+                  module={currentModule}
+                  status={moduleProgress[currentModuleId] || 'not_started'}
+                  onStatusChange={handleStatusChange}
+                />
+              ) : (
+                <DocumentLibrary modules={coursesData} />
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </main>
 
       {/* Footer */}

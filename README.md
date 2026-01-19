@@ -1,6 +1,6 @@
 # Lärplattform - Interaktiv Utbildningsportal
 
-En modern och interaktiv lärplattform byggd med React och Tailwind CSS. Plattformen är designad för att ge en optimal lärandeupplevelse med tydlig progress-tracking och strukturerat innehåll.
+En modern och interaktiv lärplattform byggd med React och Tailwind CSS. Plattformen är designad för att ge en optimal lärandeupplevelse med tydlig progress-tracking, strukturerat innehåll och en juridisk AI-assistent för notarier.
 
 ## ✨ Funktioner
 
@@ -38,6 +38,24 @@ Varje modul innehåller:
 - **Automatisk sparning** av din progress i localStorage
 - **Ingen inloggning krävs** - ditt framsteg sparas lokalt
 - **Fortsätt där du slutade** - din progress finns kvar mellan sessioner
+
+### ⚖️ Notariechatbot - Juridisk AI-assistent
+- **Specialiserad chatbot för notarier** med tillgång till svenska lagtexter
+- **Välj relevanta lagar** från 8 olika lagstiftningar:
+  - Förvaltningslagen (2017:900)
+  - Socialförsäkringsbalken (2010:110)
+  - Socialtjänstlagen (2001:453)
+  - Lag med särskilda bestämmelser om vård av unga (LVU)
+  - Skatteförfarandelagen (2011:1244)
+  - Lag om stöd och service till vissa funktionshindrade (LSS)
+  - Utlänningslagen (2005:716)
+  - Förvaltningsprocesslagen (1971:291)
+- **Kunskapsbaserat svar** - chatboten svarar endast baserat på innehållet i de valda lagtexterna
+- **Hämtar data direkt från Riksdagen** - garanterar aktuell lagtext
+- **Sökfunktion** som analyserar lagtexter och hittar relevanta avsnitt
+- **Kategorifiltrering** - filtrera lagar efter rättsområde (Förvaltningsrätt, Socialrätt, Skatterätt, Migrationsrätt)
+- **Agerar som erfaren jurist** - presenterar information på ett professionellt sätt
+- **Transparent källor** - alla svar inkluderar länkar till källorna på Riksdagens webbplats
 
 ## 🚀 Kom igång
 
@@ -100,6 +118,8 @@ npm run preview
 
 ## 📋 Innehåll
 
+### Ledarskapsutvecklingsprogram
+
 Plattformen innehåller 6 moduler:
 
 1. **Introduktion till Ledarskapsutveckling** (3 timmar)
@@ -114,10 +134,39 @@ Varje modul innehåller:
 - Förstudiematerial (artiklar, videos, podcasts)
 - 3-6 dokument (presentationer, övningar, mallar, läsanvisningar)
 
+### Notariechatbot
+
+Chatboten ger tillgång till 8 svenska lagstiftningar organiserade i 4 kategorier:
+
+**Förvaltningsrätt:**
+- Förvaltningslagen (2017:900)
+- Förvaltningsprocesslagen (1971:291)
+
+**Socialrätt:**
+- Socialtjänstlagen (2001:453)
+- Socialförsäkringsbalken (2010:110)
+- Lag om stöd och service till vissa funktionshindrade (LSS)
+- Lag med särskilda bestämmelser om vård av unga (LVU)
+
+**Skatterätt:**
+- Skatteförfarandelagen (2011:1244)
+
+**Migrationsrätt:**
+- Utlänningslagen (2005:716)
+
 ## 🛠️ Anpassning
 
-### Lägga till nya moduler
+### Lägga till nya moduler (Ledarskapsprogram)
 Redigera filen `src/data/coursesData.js` och lägg till nya modulobjekt i `coursesData`-arrayen.
+
+### Lägga till nya lagstiftningar (Notariechatbot)
+Redigera filen `src/data/legislationData.js` och lägg till nya lagobjekt i `legislationData`-arrayen. Varje lag ska innehålla:
+- `id` - Unikt ID för lagen
+- `name` - Fullständigt namn med årtal
+- `shortName` - Kort namn för visning
+- `url` - Länk till lagen på Riksdagens webbplats
+- `description` - Kort beskrivning av lagens innehåll
+- `category` - Rättsområde (Förvaltningsrätt, Socialrätt, Skatterätt, Migrationsrätt)
 
 ### Ändra färgschema
 Uppdatera färgpaletten i `tailwind.config.js` under `theme.extend.colors`.
